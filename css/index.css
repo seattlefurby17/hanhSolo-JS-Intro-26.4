@@ -230,3 +230,24 @@ footer {
     min-height: 44px;
   }
 }
+
+#projects ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#projects li {
+  background-color: #f0f0f0;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+/* Small screens: stack the items in a single column */
+@media (max-width: 600px) {
+  #projects ul {
+    flex-direction: column;
+  }
+}
