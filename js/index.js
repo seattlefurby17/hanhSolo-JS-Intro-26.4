@@ -92,3 +92,42 @@ messageForm.addEventListener("submit", function(event){
 
   event.target.reset();
 });
+
+// Fetch Github repo
+const GITHUB_USERNAME = "seattlefurby17";
+
+fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos`)
+  .then(function (response) {
+    // Check that the server responded OK before parsing
+    if (!response.ok) {
+      throw new Error("Request failed with status " + response.status);
+    }
+    return response.json(); // parse the response body as JSON
+  })
+  .then(function (data) {
+    // `data` is already the parsed JSON (an array of repo objects)
+    const repositories = data;
+    console.log(repositories);
+
+    // Select the Projects section and its list
+    const projectSection = document.querySelector("#projects");
+    const projectList = projectSection.querySelector("ul");
+
+    // Create one <li> per repository
+    for (let i = 0; i < repositories.length; i++) {
+      const project = document.createElement("li");
+      project.innerText = repositories[i].name;
+      projectList.appendChild(project);
+    }
+  })
+  .catch(function (error) {
+    // Show the user what happened instead of leaving the section empty
+    console.error("Could not load repositories:", error);
+
+    const projectSection = document.querySelector("#projects");
+    const projectList = projectSection.querySelector("ul");
+
+    const errorMessage = document.createElement("li");
+    errorMessage.innerText = "Sorry, projects could not be loaded right now.";
+    projectList.appendChild(errorMessage);
+  });
