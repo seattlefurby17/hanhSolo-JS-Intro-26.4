@@ -27,7 +27,7 @@ async function showBreeds() {
     output.innerHTML = "Loading...";
 
     try {
-        const response = await fetch("https://api.thecatapi.com/v1/breeds", {
+        const response = await fetch("https://api.thecatapi.com/v1/breeds?limit=10", {
             headers: { "x-api-key": API_KEY }
         });
         if (!response.ok) {
