@@ -96,7 +96,7 @@ messageForm.addEventListener("submit", function(event){
 // Fetch Github repo
 const GITHUB_USERNAME = "seattlefurby17";
 
-fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos`)
+fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=10&sort=updated`)
   .then(function (response) {
     // Check that the server responded OK before parsing
     if (!response.ok) {

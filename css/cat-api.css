@@ -49,3 +49,10 @@
   font-weight: 600;
   color: #0b3d91;
 }
+
+@media (max-width: 600px) {
+  #cats button {
+    padding: 14px 18px;
+    min-height: 44px;
+  }
+}
