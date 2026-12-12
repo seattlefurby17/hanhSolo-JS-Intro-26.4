@@ -19,4 +19,4 @@ This is a static site, no prebuild require.
 ### Cat API page
 The Cat API page loads data from [TheCatAPI](https://thecatapi.com/) and needs an internet connection. It also needs an API key:
 1. Sign up at thecatapi.com to get a free key.
-2. Open `js/openapi.js` and paste the key into the `API_KEY` variable at the top of the file.
+2. Open `js/cat-api.js` and paste the key into the `API_KEY` variable at the top of the file.
