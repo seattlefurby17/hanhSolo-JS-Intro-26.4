@@ -195,8 +195,21 @@ footer {
 }
 
 /* Messages list */
+#messages ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 #messages li {
-  margin-bottom: 12px;
+  background-color: #eef3fb;
+  border-left: 5px solid #1a73e8;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-bottom: 0; /* gap now handles spacing */
 }
 
 #messages li button {
