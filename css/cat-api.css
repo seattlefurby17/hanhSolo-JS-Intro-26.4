@@ -31,24 +31,33 @@
   border-radius: 8px;
 }
 
-/* Breed list matches your skills pills */
+/* Breed list matches projects list */
 #output ul {
   display: flex;
   flex-wrap: wrap;
+  flex-direction: column;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   list-style: none;
   padding: 0;
   margin: 0;
+   
 }
 
 #output li {
-  background-color: #eef3fb;
-  border: 2px solid #1a73e8;
-  border-radius: 20px;
-  padding: 8px 16px;
-  font-weight: 600;
+  background-color: #f0f0f0;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+#output li a {
   color: #0b3d91;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#output li a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 600px) {

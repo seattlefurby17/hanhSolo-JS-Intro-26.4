@@ -36,12 +36,33 @@ async function showBreeds() {
         }
         const breeds = await response.json();
         // Build a list of cat breeds
-        let breedList = "<ul>";
-        for (const breed of breeds){
-            breedList += `<li>${breed.name}</li>`;  
+        const breedList = document.createElement("ul");
+
+        for (const breed of breeds) {
+            const item = document.createElement("li");
+
+            const breedLink = document.createElement("a");
+            breedLink.href = breed.wikipedia_url ||
+                "https://en.wikipedia.org/wiki/Special:Search?search=" +
+                encodeURIComponent(breed.name + " cat");
+            breedLink.textContent = breed.name;
+            breedLink.target = "_blank";
+
+            item.appendChild(breedLink);
+            breedList.appendChild(item);
         }
-        breedList += "</ul>";
-        output.innerHTML = breedList;
+
+        // Show "and more..." so visitors know there are more breeds
+        const moreItem = document.createElement("li");
+        const moreLink = document.createElement("a");
+        moreLink.href = "https://thecatapi.com";
+        moreLink.textContent = "and more...";
+        moreLink.target = "_blank";
+        moreItem.appendChild(moreLink);     
+        breedList.appendChild(moreItem);
+
+        output.innerHTML = "";
+        output.appendChild(breedList);
     } catch(error){
         console.error("Error loading breeds:", error);
         output.innerHTML = "Sorry, the breed list could not be loaded.";
