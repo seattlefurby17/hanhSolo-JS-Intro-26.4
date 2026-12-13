@@ -13,15 +13,16 @@ async function showRandomCat() {
         if (!response.ok){
             throw new Error("Request failed with status " + response.status);
         }
+
         // This endpoint returns an array
         const data = await response.json();
         const cat = data[0]; //one cat of the array
         output.innerHTML = `<img src="${cat.url}" alt="A random cat" style="max-width: 400px;">`;
     } catch(error){
         console.error("Error loading cat photo:", error);
-        output.innerHTML = "The cat photo is unavailable atm!";
-        }
+        output.innerHTML = "The cat photo could not be loaded.";
     }
+}
 
 async function showBreeds() {
     output.innerHTML = "Loading...";

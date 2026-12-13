@@ -23,6 +23,7 @@
 /* Space above the results and a rounded photo */
 #output {
   margin-top: 20px;
+  min-height: 300px;
 }
 
 #output img {
