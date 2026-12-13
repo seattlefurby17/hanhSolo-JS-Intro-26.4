@@ -34,7 +34,7 @@ async function showBreeds() {
             throw new Error("Request failed with status " + response.status);
         }
         const breeds = await response.json();
-        // Build a list of dog breeds
+        // Build a list of cat breeds
         let breedList = "<ul>";
         for (const breed of breeds){
             breedList += `<li>${breed.name}</li>`;  
