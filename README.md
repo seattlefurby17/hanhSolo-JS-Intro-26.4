@@ -17,6 +17,8 @@ This is a static site, no prebuild require.
 3. Right-click `index.html` and choose **Open with Live Server**.
 
 ### Cat API page
-The Cat API page loads data from [TheCatAPI](https://thecatapi.com/) and needs an internet connection. It also needs an API key:
+The Cat API page loads data from [TheCatAPI](https://thecatapi.com/) and needs an internet connection.
+The breed list also needs an API key while the random photo works without it:
 1. Sign up at thecatapi.com to get a free key.
 2. Open `js/cat-api.js` and paste the key into the `API_KEY` variable at the top of the file.
+
